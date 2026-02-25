@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+/* ========== Theme Variables ========== */
+:root {
+  --background: 255 249 235;
+  --foreground: 28 28 28;
+  --primary: 3 199 90;
+  --primary-foreground: 255 255 255;
+  --secondary: 96 165 250;
+  --secondary-foreground: 28 28 28;
+  --success: 74 222 128;
+  --success-foreground: 28 28 28;
+  --warning: 251 191 36;
+  --warning-foreground: 28 28 28;
+  --danger: 251 113 133;
+  --danger-foreground: 255 255 255;
+  --content1: 255 255 255;
+  --content2: 255 243 200;
+  --content3: 220 252 231;
+  --content4: 224 231 255;
+
+  --shadow-sm: 2px 2px 0px rgb(28 28 28);
+  --shadow-md: 4px 4px 0px rgb(28 28 28);
+  --shadow-lg: 6px 6px 0px rgb(28 28 28);
+}
+
+/* ========== Tailwind v4 Theme ========== */
+@theme {
+  --color-background: rgb(var(--background));
+  --color-foreground: rgb(var(--foreground));
+  --color-primary: rgb(var(--primary));
+  --color-primary-foreground: rgb(var(--primary-foreground));
+  --color-secondary: rgb(var(--secondary));
+  --color-secondary-foreground: rgb(var(--secondary-foreground));
+  --color-success: rgb(var(--success));
+  --color-success-foreground: rgb(var(--success-foreground));
+  --color-warning: rgb(var(--warning));
+  --color-warning-foreground: rgb(var(--warning-foreground));
+  --color-danger: rgb(var(--danger));
+  --color-danger-foreground: rgb(var(--danger-foreground));
+  --color-content1: rgb(var(--content1));
+  --color-content2: rgb(var(--content2));
+  --color-content3: rgb(var(--content3));
+  --color-content4: rgb(var(--content4));
+
+  --shadow-neo-sm: var(--shadow-sm);
+  --shadow-neo-md: var(--shadow-md);
+  --shadow-neo-lg: var(--shadow-lg);
+  --shadow-neo-none: none;
+
+  --font-sans: 'Inter', 'Noto Sans KR', system-ui, sans-serif;
+
+  --animate-fade-in: fade-in 0.3s ease-out;
+  --animate-slide-up: slide-up 0.3s ease-out;
+  --animate-scale-in: scale-in 0.2s ease-out;
+  --animate-card-enter: card-enter 0.3s ease both;
+  --animate-spin-slow: spin 2s linear infinite;
+  --animate-progress-stripe: progress-stripe 1s linear infinite;
+  --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
+
+  @keyframes fade-in {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes slide-up {
+    0% { opacity: 0; transform: translateY(12px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scale-in {
+    0% { transform: scale(0.95); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes card-enter {
+    0% { opacity: 0; transform: translateY(12px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes progress-stripe {
+    0% { background-position: 1rem 0; }
+    100% { background-position: 0 0; }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+}
+
+/* ========== Base Styles ========== */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  line-height: 1.6;
+  background: rgb(var(--background));
+  color: rgb(var(--foreground));
+  transition: background-color 0.2s ease, color 0.2s ease;
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ========== Neo-Brutalism Components ========== */
+.neo-card {
+  background: rgb(var(--content1));
+  border: 3px solid rgb(var(--foreground));
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.neo-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.neo-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px rgb(var(--foreground));
+}
+
+.neo-card-static {
+  background: rgb(var(--content1));
+  border: 3px solid rgb(var(--foreground));
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+}
+
+.memphis-input {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgb(var(--content1));
+  border: 3px solid rgb(var(--foreground));
+  border-radius: 8px;
+  color: rgb(var(--foreground));
+  font-weight: 500;
+  font-family: inherit;
+  font-size: 16px; /* 16px prevents iOS zoom on focus */
+  transition: box-shadow 0.15s ease;
+}
+
+.memphis-input::placeholder {
+  color: rgb(var(--foreground) / 0.4);
+  font-weight: 400;
+}
+
+.memphis-input:focus {
+  outline: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.memphis-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: rgb(var(--primary));
+  color: rgb(var(--primary-foreground));
+  border: 2px solid rgb(var(--foreground));
+  border-radius: 6px;
+}
+
+/* ========== Interactive Pattern ========== */
+button, a {
+  transition: all 0.15s ease !important;
+}
+
+/* ========== Focus & Selection ========== */
+:focus-visible {
+  outline: 3px solid rgb(var(--foreground));
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgb(var(--primary));
+  color: rgb(var(--primary-foreground));
+}
+
+/* ========== Scrollbar ========== */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgb(var(--background)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--foreground)); border-radius: 0px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--primary)); }
+
+/* ========== Upload Zone ========== */
+.upload-zone {
+  border: 3px dashed rgb(var(--foreground));
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.upload-zone.dragging {
+  border-color: rgb(var(--primary));
+  background: rgb(var(--content3));
+  transform: scale(1.01);
+}
+
+/* ========== Progress Bar ========== */
+.progress-bar-container {
+  background: rgb(var(--content1));
+  border: 3px solid rgb(var(--foreground));
+  border-radius: 8px;
+  overflow: hidden;
+  height: 36px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: rgb(var(--primary));
+  transition: width 0.3s ease;
+  background-image: linear-gradient(
+    45deg,
+    rgba(255,255,255,0.15) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255,255,255,0.15) 50%,
+    rgba(255,255,255,0.15) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 1rem 1rem;
+  animation: progress-stripe 1s linear infinite;
+}
+
+/* ========== Mobile Active States ========== */
+@media (hover: none) and (pointer: coarse) {
+  .neo-card:hover {
+    transform: none;
+    box-shadow: var(--shadow-md);
+  }
+  .neo-card:active {
+    transform: scale(0.98);
+    box-shadow: var(--shadow-sm);
+  }
+}
